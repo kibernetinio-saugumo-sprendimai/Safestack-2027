@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="lt">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SafeStack — Manifestas 2027</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--a:#62f5e1;--line:#92cfff30;--mono:'SFMono-Regular',Consolas,monospace}
+body{margin:0;background:#040914;color:#f2f7ff;font-family:Arial,Helvetica,sans-serif}
+.page{min-height:100svh;display:flex;flex-direction:column;padding:0 6vw;background:radial-gradient(ellipse at 73% 52%,#0b325b88,transparent 50%),linear-gradient(115deg,#050912,#060f20 80%,#040914);overflow:hidden}
+header,footer,main{width:100%;max-width:1520px;margin:auto}
+header,footer,nav,.logo,.meta,.tag,.cta{display:flex;align-items:center}
+header,footer{justify-content:space-between}
+header{height:92px;border-bottom:1px solid var(--line)}
+.logo{font-size:23px;font-weight:700;letter-spacing:-1px;gap:12px}
+button,a{cursor:pointer;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+button{background:none;border:0;padding:10px;font:600 13px var(--mono);color:#92a6bf}
+button[aria-pressed=true]{color:var(--a)}
+button:hover{color:white}
+:focus-visible{outline:2px solid white;outline-offset:5px}
+nav span{color:#32445b}
+#pause{margin-left:18px;border:1px solid var(--line);border-radius:50%;width:38px;height:38px;color:#daf7ff;display:grid;place-items:center}
+main{flex:1;display:grid;grid-template-columns:45% 55%;align-items:center;position:relative}
+article{z-index:1;padding:52px 0 52px 3vw;pointer-events:none}
+.tag,footer,.meta{font:12px var(--mono);letter-spacing:1.6px}
+.tag{color:var(--a);gap:14px;letter-spacing:3px}
+.tag:before{content:'';width:38px;height:1px;background:var(--a)}
+h1{font-size:clamp(54px,7vw,118px);letter-spacing:-.072em;line-height:.96;margin:26px 0}
+h1 span{display:block;color:var(--a);background:linear-gradient(100deg,#74ffe1,#44bcff 65%);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+p{font-size:clamp(17px,1.4vw,24px);line-height:1.6;max-width:24em;color:#adc0d6;margin:0 0 34px;text-wrap:balance}
+.cta{pointer-events:auto;background:var(--a);color:#031520;gap:13px;border-radius:9px;width:fit-content;padding:18px 26px;font-weight:700;box-shadow:0 6px 40px #45ffda16}
+.cta:hover{background:#a1fff1}
+.meta{margin-top:18px;color:#95a9c1;letter-spacing:.8px;gap:13px}
+.meta i{width:3px;height:3px;background:#6199ab;border-radius:50%}
+.scene{position:relative;display:grid;place-items:center;width:118%;margin-left:-9%;aspect-ratio:1.13}
+canvas{position:absolute;width:100%;height:100%;inset:0}
+#file{position:absolute;top:46%;left:50%;transform:translate(-50%,-50%);width:22%;display:grid;place-items:center;filter:drop-shadow(0 0 20px #00d9ff99);border-radius:12px}
+#file svg{width:100%;transition:transform .25s}
+#file:hover svg{transform:scale(1.09)}
+footer{color:#8ba3bb;border-top:1px solid var(--line);height:78px;font-size:11px}
+footer b{font-weight:400;color:#bed3e5}
+@media(max-width:780px){
+.page{padding:0 5vw;background:radial-gradient(ellipse at 50% 33%,#0b325b99,transparent 49%),#050b17}
+header{height:65px}.logo{font-size:19px;gap:7px}.logo svg{width:27px}#pause{margin-left:7px;width:34px;height:34px;padding:7px}
+main{display:flex;flex-direction:column;justify-content:center}
+.scene{order:-1;width:min(113%,57svh,510px);margin:0}
+article{text-align:center;padding:0 0 30px;margin-top:-3%}
+.tag,.meta{justify-content:center}.tag{font-size:10px}.tag:before{display:none}
+h1{font-size:clamp(32px,9vw,54px);margin:14px 0;letter-spacing:-.06em}h1 span{display:inline}
+p{font-size:16px;margin:0 auto 20px;max-width:320px}.cta{margin:auto;padding:15px 21px}.meta{font-size:10px;margin-top:14px}
+footer{font-size:9px;letter-spacing:1px;height:52px}
+}
+
+.logo{font-size:clamp(21px,2.1vw,30px);letter-spacing:-.05em;gap:9px;color:white}
+#settings{color:var(--a);font-size:12px;letter-spacing:0;text-decoration:underline;text-underline-offset:4px}
+#cookies{position:fixed;z-index:5;bottom:18px;left:50%;transform:translateX(-50%);width:min(910px,94vw);padding:21px 24px;border:1px solid #33526d;border-radius:16px;background:#0b1929;box-shadow:0 12px 64px #000b;max-height:85svh;overflow:auto}
+#cookies:not([hidden]){display:flex;align-items:center;gap:24px}
+#cookies h2{margin:0 0 7px;font-size:17px}
+#cookies p{font-size:14px;line-height:1.45;margin:0;max-width:none;text-wrap:pretty}
+.actions{display:flex;gap:10px}
+.actions button{font:600 14px Arial;white-space:nowrap;min-width:106px;min-height:44px;border:1px solid #68e4d5;color:#8effec;border-radius:8px}
+.actions button:hover{background:#62f5e1;color:#041222}
+body:has(#cookies:not([hidden])){padding-bottom:160px}
+@media(max-width:780px){#cookies:not([hidden]){display:block;padding:17px;bottom:10px}.actions{margin-top:14px}.actions button{flex:1;min-width:0}footer{height:auto;min-height:74px;flex-wrap:wrap;gap:4px}#settings{order:3;flex-basis:100%}body:has(#cookies:not([hidden])){padding-bottom:240px}}
+</style>
+<div class="page">
+<header><div class="logo"><svg width="41" height="45" viewBox="320 183 384 405" fill="none" stroke="white" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M512 213 671 268 672 378 Q672 491 512 561 Q352 493 352 378 L353 268 Z"/><path d="M417 411 455 448" stroke="#1b3548" stroke-width="18"/><path d="M512 496V314M429 344 512 424 600 328" stroke-width="17"/><circle cx="513" cy="296" r="19" stroke-width="17"/><g fill="white" stroke="none"><circle cx="429" cy="344" r="18"/><circle cx="600" cy="328" r="18"/></g></svg>SafeStack</div>
+<nav><button id="lt" aria-pressed="true">LT</button><span>/</span><button id="en" aria-pressed="false">EN</button><button id="pause" aria-label="Pristabdyti"></button></nav></header>
+<main>
+<article><div class="tag" id="tag">VIDUS ::: BALANSAS ::: IŠORĖ</div>
+<h1><strong id="titleText">Manifestas</strong> <span>2027</span></h1>
+<p id="quote">Tiesa aukščiau autoriteto. Laisvė prasideda nuo savęs.</p>
+<a class="cta" id="download"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg><span id="label">Atsisiųsti JSON</span></a>
+<div class="meta">LT + EN <i></i> 6 KB <i></i> v1.0.0</div></article>
+<div class="scene"><canvas aria-hidden="true"></canvas>
+<a id="file" aria-label="Atsisiųsti JSON"><svg viewBox="0 0 140 156" aria-hidden="true">
+<defs><linearGradient id="paper" x2=".3" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="#a8e8ff"/></linearGradient></defs>
+<path d="M29 9H88L119 40V138Q119 147 110 147H29Q20 147 20 138V18Q20 9 29 9" fill="url(#paper)" stroke="#fff" stroke-width="2"/>
+<path d="M88 9V32Q88 40 96 40H119" fill="#4ab7df"/>
+<g fill="#093058" text-anchor="middle" font-family="monospace" font-weight="bold"><text x="70" y="92" font-size="52">{}</text><text x="71" y="124" letter-spacing="3" font-size="19">JSON</text></g></svg></a></div>
+</main><footer><b>GIZMA ::: BIOHAKER</b><button id="settings" aria-controls="cookies">Slapukų nustatymai</button><span id="closing">TEBŪNIE BALANSAS</span></footer>
+</div>
+<section id="cookies" aria-labelledby="cookieTitle" hidden><div><h2 id="cookieTitle"></h2><p id="cookieText"></p><p id="notice" role="status"></p></div><div class="actions"><button id="deny"></button><button id="allow"></button></div></section>
+<script>
+const $=id=>document.getElementById(id),url='data:application/json;base64,ewogICJMVCI6IHsKICAgICJtYW5pZmVzdCI6ICJTQUZFU1RBQ0siLAogICAgInRpdGxlIjogIjo6OiBWSURVUyA6OjogQkFMQU5TQVMgOjo6IEnFoE9SxJYgOjo6IiwKICAgICJ5ZWFyIjogMjAyNywKICAgICJ2ZXJzaW9uIjogIjEuMC4wIiwKICAgICJhdXRob3IiOiAiZ2l6bWEiLAogICAgImlkZW50aXR5IjogIjo6OiBCSU9IQUtFUiA6OjoiLAogICAgImF1ZGllbmNlIjogIlZJU0FNIFBBU0FVTElVSSIsCiAgICAiZ3JlZXRpbmciOiAiOjo6IFNVIE5BVUpBSVMgTUVUQUlTIDo6OiIsCiAgICAiZGVjbGFyYXRpb24iOiB7CiAgICAgICJtZXNzYWdlIjogIjo6OiBNQVRSSUNBIFBBU0lLRUlUxJYgOjo6IiwKICAgICAgInRpbWUiOiAixIxJQSBJUiBEQUJBUiIsCiAgICAgICJmb3VuZGF0aW9uIjogIlRJRVNBIiwKICAgICAgIm9yaWdpbiI6ICJNRUlMxJYgU0FVIiwKICAgICAgImthcm1hIjogIjo6OiBVxb1TSUJBSUfEliA6OjoiLAogICAgICAiY29uc2Npb3VzbmVzcyI6ICJTxIRNT05JTkdVTUFTIiwKICAgICAgImZyZWVkb20iOiAiTEFJU1bEliIsCiAgICAgICJwcmluY2lwbGUiOiAiVEVCxapOSUUgQkFMQU5TQVMiCiAgICB9LAogICAgImNvbnN0aXR1dGlvbiI6IHsKICAgICAgIjAxX1RSVVRIIjogIlRpZXNhIGF1a8WhxI1pYXUgYXV0b3JpdGV0by4iLAogICAgICAiMDJfRlJFRURPTSI6ICJMYWlzdsSXIHByYXNpZGVkYSBudW8gc2F2xJlzLiIsCiAgICAgICIwM19TT1ZFUkVJR05UWSI6ICJLaWVrdmllbmFzIHR1cmkgdGVpc8SZIHZhbGR5dGkgc2F2byBneXZlbmltxIUsIHRhcGF0eWLEmSBpciBkdW9tZW5pcy4iLAogICAgICAiMDRfUFJJVkFDWSI6ICJQcml2YXR1bWFzIHlyYSBwcmlnaW10aW7ElyB0ZWlzxJcuIiwKICAgICAgIjA1X1JFU1BPTlNJQklMSVRZIjogIkxhaXN2xJcgbmVhdHNpZWphbWEgbnVvIGF0c2Frb215YsSXcy4iLAogICAgICAiMDZfSU5URUdSSVRZIjogIlByaW5jaXBhaSBnYWxpb2phIG5ldCBqxbMga8WrcsSXanVpLiIsCiAgICAgICIwN19WRVJJRklDQVRJT04iOiAiVGlrcmluay4gQWJlam9rLiBQYcW+aW5rLiIsCiAgICAgICIwOF9TRUxGX0xPVkUiOiAiTWVpbMSXIHNhdSBwcmFzaWRlZGEgbnVvIHNhdsSZcyBwcmnEl21pbW8uIiwKICAgICAgIjA5X1BSRVNFTkNFIjogIkd5dmVuaW1hcyB2eWtzdGEgxI1pYSBpciBkYWJhci4iLAogICAgICAiMTBfQkFMQU5DRSI6ICJWaWRpbsSXIGlyIGnFoW9yaW7ElyBwdXNpYXVzdnlyYS4iLAogICAgICAiMTFfQklPSEFLRVIiOiAiVHlyaW7El2sgc2F2ZSwgZ2VyYmsgc2F2byBrxatuxIUsIHByb3TEhSBpciBneXZ5YsSZLiIsCiAgICAgICIxMl9FVk9MVVRJT04iOiAiQXVnaW1hcyBwcmFzaWRlZGEgbnVvIHN1dm9raW1vLiIsCiAgICAgICIxM19OT05fRE9NSU5BVElPTiI6ICJOaWVrYXMgbmV0dXJpIHRlaXPEl3Mgc2F2aW50aXMga2l0byDFvm1vZ2F1cyB2YWxpb3MuIiwKICAgICAgIjE0X0VRVUFMSVRZIjogIk7ElyB2aWVuYXMga8WrcsSXamFzIG7El3JhIGF1a8WhxI1pYXUgc2F2byBzdWt1cnTFsyBwcmluY2lwxbMuIgogICAgfSwKICAgICJ0ZWNobm9sb2d5IjogewogICAgICAiaHVtYW5fYXV0b25vbXkiOiB0cnVlLAogICAgICAiZGlnaXRhbF9zb3ZlcmVpZ250eSI6IHRydWUsCiAgICAgICJwcml2YWN5X2J5X2Rlc2lnbiI6IHRydWUsCiAgICAgICJ2ZXJpZmljYXRpb25fcmVxdWlyZWQiOiB0cnVlLAogICAgICAiaW5kZXBlbmRlbnRfdmVyaWZpY2F0aW9uIjogdHJ1ZSwKICAgICAgImNlbnRyYWxfYXV0aG9yaXR5X3JlcXVpcmVkIjogZmFsc2UsCiAgICAgICJjcmVhdG9yX292ZXJyaWRlIjogZmFsc2UsCiAgICAgICJoaWRkZW5fYmFja2Rvb3JzIjogZmFsc2UsCiAgICAgICJ1bmF1dGhvcml6ZWRfc3VydmVpbGxhbmNlIjogZmFsc2UsCiAgICAgICJmb3JjZWRfZGVwZW5kZW5jeSI6IGZhbHNlLAogICAgICAiZmFpbF9jbG9zZWQiOiB0cnVlLAogICAgICAicHVycG9zZSI6ICJUZWNobm9sb2dpam9zIHRhcm5hdWphIMW+bW9nYXVzIGxhaXN2ZWkuIgogICAgfSwKICAgICJiaW9oYWtlciI6IHsKICAgICAgImJvZHkiOiAiUGHFvmluayBzYXZvIGvFq27EhS4iLAogICAgICAibWluZCI6ICJTdGVixJdrIHNhdm8gbWludGlzLiIsCiAgICAgICJhd2FyZW5lc3MiOiAiU8SFbW9uaW5nYWkgcmlua2lzIHNhdm8gdmVpa3NtdXMuIiwKICAgICAgImhlYWx0aCI6ICJTYXVnb2sgc2F2byBzdmVpa2F0xIUuIiwKICAgICAgIm5hdHVyZSI6ICJHZXJiayBnYW10xIUgaXIgZ3l2eWLEmS4iLAogICAgICAia25vd2xlZGdlIjogIlJlbWtpcyDEr3JvZHltYWlzIGlyIHBhdGlydGltaS4iLAogICAgICAiZXRoaWNzIjogIk5lZGFyeWsgxb5hbG9zIHNhdSBpciBraXRpZW1zLiIKICAgIH0sCiAgICAicGhpbG9zb3BoeSI6IHsKICAgICAgIklOU0lERSI6ICJQYcW+aW5rIHNhdmUuIiwKICAgICAgIk9VVFNJREUiOiAiUGHFvmluayBpciBnZXJiayBwYXNhdWzEry4iLAogICAgICAiQkVUV0VFTiI6ICJHZXJiayBraXTFsyBwYXNpcmlua2ltxIUuIiwKICAgICAgIkJBTEFOQ0UiOiAiQXRyYXNrIGhhcm1vbmlqxIUgdGFycCB2aWRhdXMgaXIgacWhb3LEl3MuIiwKICAgICAgIk5PVyI6ICLEjGlhIGlyIGRhYmFyLiIKICAgIH0sCiAgICAiYXV0aG9yc19tZXNzYWdlIjogWwogICAgICAiOjo6IE1BVFJJQ0EgUEFTSUtFSVTEliA6OjoiLAogICAgICAiOjo6IERBQkFSIFRJSyBUSUVTQSA6OjoiLAogICAgICAiOjo6IMSMSUEgSVIgREFCQVIgOjo6IiwKICAgICAgIjo6OiBNRUlMxJYgU0FVIDo6OiIsCiAgICAgICI6OjogS0FSTUEgVcW9U0lCQUlHxJYgOjo6IiwKICAgICAgIjo6OiBTVkVJS0lOVSBWSVNVUyA6OjoiLAogICAgICAiOjo6IErFqlMgRVNBVEUgRElFVkFJIDo6OiIsCiAgICAgICI6OjogSU5TSURFIDo6OiBPVVRTSURFIDo6OiIKICAgIF0sCiAgICAiY2xvc2luZyI6ICI6OjogVEVCxapOSUUgQkFMQU5TQVMgOjo6IiwKICAgICJzaWduYXR1cmUiOiAiOjo6IEdJWk1BIDo6OiBCSU9IQUtFUiA6OjogU0FGRVNUQUNLIDo6OiAyMDI3IDo6OiIsCiAgICAic3RhdHVzIjogIkRSQUZUIiwKICAgICJwdWJsaXNoZWQiOiBmYWxzZQogIH0sCiAgIkVOIjogewogICAgIm1hbmlmZXN0IjogIlNBRkVTVEFDSyIsCiAgICAidGl0bGUiOiAiOjo6IElOU0lERSA6OjogQkFMQU5DRSA6OjogT1VUU0lERSA6OjoiLAogICAgInllYXIiOiAyMDI3LAogICAgInZlcnNpb24iOiAiMS4wLjAiLAogICAgImF1dGhvciI6ICJnaXptYSIsCiAgICAiaWRlbnRpdHkiOiAiOjo6IEJJT0hBS0VSIDo6OiIsCiAgICAiYXVkaWVuY2UiOiAiVEhFIEVOVElSRSBXT1JMRCIsCiAgICAiZ3JlZXRpbmciOiAiOjo6IEhBUFBZIE5FVyBZRUFSIDo6OiIsCiAgICAiZGVjbGFyYXRpb24iOiB7CiAgICAgICJtZXNzYWdlIjogIjo6OiBUSEUgTUFUUklYIEhBUyBDSEFOR0VEIDo6OiIsCiAgICAgICJ0aW1lIjogIkhFUkUgQU5EIE5PVyIsCiAgICAgICJmb3VuZGF0aW9uIjogIlRSVVRIIiwKICAgICAgIm9yaWdpbiI6ICJTRUxGLUxPVkUiLAogICAgICAia2FybWEiOiAiOjo6IEhBUyBFTkRFRCA6OjoiLAogICAgICAiY29uc2Npb3VzbmVzcyI6ICJBV0FSRU5FU1MiLAogICAgICAiZnJlZWRvbSI6ICJGUkVFRE9NIiwKICAgICAgInByaW5jaXBsZSI6ICJMRVQgVEhFUkUgQkUgQkFMQU5DRSIKICAgIH0sCiAgICAiY29uc3RpdHV0aW9uIjogewogICAgICAiMDFfVFJVVEgiOiAiVHJ1dGggYWJvdmUgYXV0aG9yaXR5LiIsCiAgICAgICIwMl9GUkVFRE9NIjogIkZyZWVkb20gYmVnaW5zIHdpdGhpbi4iLAogICAgICAiMDNfU09WRVJFSUdOVFkiOiAiRXZlcnlvbmUgaGFzIHRoZSByaWdodCB0byBnb3Zlcm4gdGhlaXIgb3duIGxpZmUsIGlkZW50aXR5IGFuZCBkYXRhLiIsCiAgICAgICIwNF9QUklWQUNZIjogIlByaXZhY3kgaXMgYW4gaW5oZXJlbnQgcmlnaHQuIiwKICAgICAgIjA1X1JFU1BPTlNJQklMSVRZIjogIkZyZWVkb20gaXMgaW5zZXBhcmFibGUgZnJvbSByZXNwb25zaWJpbGl0eS4iLAogICAgICAiMDZfSU5URUdSSVRZIjogIlByaW5jaXBsZXMgYXBwbHkgZXZlbiB0byB0aGVpciBjcmVhdG9yLiIsCiAgICAgICIwN19WRVJJRklDQVRJT04iOiAiVmVyaWZ5LiBRdWVzdGlvbi4gVW5kZXJzdGFuZC4iLAogICAgICAiMDhfU0VMRl9MT1ZFIjogIlNlbGYtbG92ZSBiZWdpbnMgd2l0aCBzZWxmLWFjY2VwdGFuY2UuIiwKICAgICAgIjA5X1BSRVNFTkNFIjogIkxpZmUgaGFwcGVucyBoZXJlIGFuZCBub3cuIiwKICAgICAgIjEwX0JBTEFOQ0UiOiAiRXF1aWxpYnJpdW0gYmV0d2VlbiB0aGUgaW5uZXIgYW5kIG91dGVyIHdvcmxkcy4iLAogICAgICAiMTFfQklPSEFLRVIiOiAiRXhwbG9yZSB5b3Vyc2VsZi4gUmVzcGVjdCB5b3VyIGJvZHksIG1pbmQgYW5kIGxpZmUuIiwKICAgICAgIjEyX0VWT0xVVElPTiI6ICJHcm93dGggYmVnaW5zIHdpdGggYXdhcmVuZXNzLiIsCiAgICAgICIxM19OT05fRE9NSU5BVElPTiI6ICJObyBvbmUgaGFzIHRoZSByaWdodCB0byBjb250cm9sIGFub3RoZXIgcGVyc29uJ3Mgd2lsbC4iLAogICAgICAiMTRfRVFVQUxJVFkiOiAiTm8gY3JlYXRvciBzdGFuZHMgYWJvdmUgdGhlIHByaW5jaXBsZXMgdGhleSBlc3RhYmxpc2guIgogICAgfSwKICAgICJ0ZWNobm9sb2d5IjogewogICAgICAiaHVtYW5fYXV0b25vbXkiOiB0cnVlLAogICAgICAiZGlnaXRhbF9zb3ZlcmVpZ250eSI6IHRydWUsCiAgICAgICJwcml2YWN5X2J5X2Rlc2lnbiI6IHRydWUsCiAgICAgICJ2ZXJpZmljYXRpb25fcmVxdWlyZWQiOiB0cnVlLAogICAgICAiaW5kZXBlbmRlbnRfdmVyaWZpY2F0aW9uIjogdHJ1ZSwKICAgICAgImNlbnRyYWxfYXV0aG9yaXR5X3JlcXVpcmVkIjogZmFsc2UsCiAgICAgICJjcmVhdG9yX292ZXJyaWRlIjogZmFsc2UsCiAgICAgICJoaWRkZW5fYmFja2Rvb3JzIjogZmFsc2UsCiAgICAgICJ1bmF1dGhvcml6ZWRfc3VydmVpbGxhbmNlIjogZmFsc2UsCiAgICAgICJmb3JjZWRfZGVwZW5kZW5jeSI6IGZhbHNlLAogICAgICAiZmFpbF9jbG9zZWQiOiB0cnVlLAogICAgICAicHVycG9zZSI6ICJUZWNobm9sb2d5IHNlcnZlcyBodW1hbiBmcmVlZG9tLiIKICAgIH0sCiAgICAiYmlvaGFrZXIiOiB7CiAgICAgICJib2R5IjogIlVuZGVyc3RhbmQgeW91ciBib2R5LiIsCiAgICAgICJtaW5kIjogIk9ic2VydmUgeW91ciB0aG91Z2h0cy4iLAogICAgICAiYXdhcmVuZXNzIjogIkNob29zZSB5b3VyIGFjdGlvbnMgY29uc2Npb3VzbHkuIiwKICAgICAgImhlYWx0aCI6ICJQcm90ZWN0IHlvdXIgaGVhbHRoLiIsCiAgICAgICJuYXR1cmUiOiAiUmVzcGVjdCBuYXR1cmUgYW5kIGxpZmUuIiwKICAgICAgImtub3dsZWRnZSI6ICJSZWx5IG9uIGV2aWRlbmNlIGFuZCBleHBlcmllbmNlLiIsCiAgICAgICJldGhpY3MiOiAiRG8gbm8gaGFybSB0byB5b3Vyc2VsZiBvciBvdGhlcnMuIgogICAgfSwKICAgICJwaGlsb3NvcGh5IjogewogICAgICAiSU5TSURFIjogIktub3cgeW91cnNlbGYuIiwKICAgICAgIk9VVFNJREUiOiAiVW5kZXJzdGFuZCBhbmQgcmVzcGVjdCB0aGUgd29ybGQuIiwKICAgICAgIkJFVFdFRU4iOiAiUmVzcGVjdCB0aGUgY2hvaWNlcyBvZiBvdGhlcnMuIiwKICAgICAgIkJBTEFOQ0UiOiAiRmluZCBoYXJtb255IGJldHdlZW4gdGhlIGlubmVyIGFuZCBvdXRlciB3b3JsZHMuIiwKICAgICAgIk5PVyI6ICJIZXJlIGFuZCBub3cuIgogICAgfSwKICAgICJhdXRob3JzX21lc3NhZ2UiOiBbCiAgICAgICI6OjogVEhFIE1BVFJJWCBIQVMgQ0hBTkdFRCA6OjoiLAogICAgICAiOjo6IE5PVyBPTkxZIFRSVVRIIDo6OiIsCiAgICAgICI6OjogSEVSRSBBTkQgTk9XIDo6OiIsCiAgICAgICI6OjogU0VMRi1MT1ZFIDo6OiIsCiAgICAgICI6OjogS0FSTUEgSEFTIEVOREVEIDo6OiIsCiAgICAgICI6OjogR1JFRVRJTkdTIFRPIEVWRVJZT05FIDo6OiIsCiAgICAgICI6OjogWU9VIEFSRSBHT0RTIDo6OiIsCiAgICAgICI6OjogSU5TSURFIDo6OiBPVVRTSURFIDo6OiIKICAgIF0sCiAgICAiY2xvc2luZyI6ICI6OjogTEVUIFRIRVJFIEJFIEJBTEFOQ0UgOjo6IiwKICAgICJzaWduYXR1cmUiOiAiOjo6IEdJWk1BIDo6OiBCSU9IQUtFUiA6OjogU0FGRVNUQUNLIDo6OiAyMDI3IDo6OiIsCiAgICAic3RhdHVzIjogIkRSQUZUIiwKICAgICJwdWJsaXNoZWQiOiBmYWxzZQogIH0KfQo=';
+for(const id of ['download','file']){const a=$(id);a.href=url;a.download='SafeStack-Manifesto-2027-LT-EN.json'}
+const canvas=document.querySelector('canvas'),c=canvas.getContext('2d'),pi=Math.PI;
+let stopped=matchMedia('(prefers-reduced-motion: reduce)').matches,english=false,t=0,last=0,frame;
+const local=location.protocol==='file:', key='safestack2027', lifetime=180*86400;
+function readPrefs(){
+ try{
+ if(local)return localStorage.getItem(key);
+ return document.cookie.split('; ').find(x=>x.startsWith(key+'='))?.slice(key.length+1)
+ }catch{return null}
+}
+function savePrefs(remove=false){
+ const value=(english?'en':'lt')+'-'+Number(stopped)+'-'+(Date.now()+lifetime*1000);
+ try{
+ if(local){if(remove)localStorage.removeItem(key);else localStorage.setItem(key,value)}
+ else document.cookie=key+'='+(remove?'':value)+'; Max-Age='+(remove?0:lifetime)+'; Path=/; SameSite=Lax'+(location.protocol==='https:'?'; Secure':'');
+ return remove?!readPrefs():readPrefs()===value
+ }catch{return false}
+}
+const old=readPrefs(),parts=old?.split('-');
+let allowed=!!(old&&/^(lt|en)-[01]-[0-9]+$/.test(old)&&Number(parts[2])>Date.now());
+if(allowed){english=parts[0]==='en';stopped=parts[1]==='1'}else if(old)savePrefs(true);
+$('cookies').hidden=allowed;
+function privacy(){
+ const tr=(lt,en)=>english?en:lt;
+ $('settings').textContent=tr('Slapukų nustatymai','Cookie settings');
+ $('cookieTitle').textContent=tr('Slapukai ir privatumas','Cookies and privacy');
+ $('cookieText').textContent=(local?tr('Atidarius failą iš disko, kalbą ir animacijos būseną galime įsiminti naršyklės vietinėje saugykloje 180 dienų.','When opened from disk, this page can remember your language and animation preferences in local storage for 180 days.'):tr('Jei sutinki, vienas slapukas 180 dienų saugos kalbą ir animacijos būseną.','With your permission, one cookie remembers your language and animation preferences for 180 days.'))+tr(' Reklamos ir analizės slapukų nėra. Atsisakius veiks visos funkcijos.',' No advertising or analytics cookies. All features work if you decline.');
+ $('deny').textContent=allowed?tr('Atšaukti sutikimą','Withdraw consent'):tr('Nesutinku','Decline');
+ $('allow').textContent=allowed?tr('Palikti','Keep'):tr('Sutinku','Accept');
+ $('settings').setAttribute('aria-expanded',String(!$('cookies').hidden))
+}
+function choose(yes){
+ if(yes&&!savePrefs()){$('notice').textContent=english?'Storage is unavailable. Choose Decline to continue.':'Saugykla nepasiekiama. Pasirink „Nesutinku“, kad tęstum.';return}
+ if(!yes&&readPrefs()&&!savePrefs(true)){$('notice').textContent=english?'Please clear site data in your browser.':'Pašalink svetainės duomenis naršyklėje.';allowed=false;return}
+ allowed=yes;$('cookies').hidden=true;privacy()
+}
+$('allow').onclick=()=>choose(true);$('deny').onclick=()=>choose(false);
+$('settings').onclick=()=>{$('notice').textContent='';$('cookies').hidden=false;privacy();$('deny').focus({preventScroll:true})};
+function ui(change=true){
+ if(change&&allowed&&!savePrefs()){allowed=false;$('cookies').hidden=false}
+ privacy();
+ const tr=(lt,en)=>english?en:lt;
+ document.documentElement.lang=tr('lt','en');
+ $('lt').setAttribute('aria-pressed',!english);$('en').setAttribute('aria-pressed',english);
+ $('tag').textContent=tr('VIDUS ::: BALANSAS ::: IŠORĖ','INSIDE ::: BALANCE ::: OUTSIDE');
+ $('titleText').textContent=tr('Manifestas','Manifesto');
+ document.title='SafeStack — '+$('titleText').textContent+' 2027';
+ $('quote').textContent=tr('Tiesa aukščiau autoriteto. Laisvė prasideda nuo savęs.','Truth above authority. Freedom begins within.');
+ $('closing').textContent=tr('TEBŪNIE BALANSAS','LET THERE BE BALANCE');
+ $('label').textContent=tr('Atsisiųsti JSON','Download JSON');
+ $('file').title=$('label').textContent;$('file').setAttribute('aria-label',$('label').textContent);
+ const b=$('pause');b.title=stopped?tr('Tęsti animaciją','Play animation'):tr('Pristabdyti animaciją','Pause animation');b.setAttribute('aria-label',b.title);
+ b.innerHTML='<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="'+(stopped?'M4 2L14 8 4 14Z':'M4 2h3v12H4zM10 2h3v12h-3z')+'"/></svg>';
+}
+$('lt').onclick=()=>{english=false;ui()};$('en').onclick=()=>{english=true;ui()};
+function line(points,color,width=1,fill=null){
+ c.beginPath();for(const p of points)c.lineTo(...p);
+ if(fill){c.closePath();c.fillStyle=fill;c.fill()}
+ c.strokeStyle=color;c.lineWidth=width;c.stroke()
+}
+function oval(x,y,r,h,color,w=1,rot=0,start=0,end=2*pi){
+ c.beginPath();c.ellipse(x,y,r,h,rot,start,end);c.lineWidth=w;c.strokeStyle=color;c.stroke()
+}
+function dot(x,y,r,col){c.beginPath();c.arc(x,y,r,0,2*pi);c.fillStyle=col;c.fill()}
+function glow(x,y,r,col){let g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col);g.addColorStop(1,'#007bee00');dot(x,y,r,g)}
+function draw(){
+ const w=800,h=w/1.13;
+ c.setTransform(canvas.width/w,0,0,canvas.height/h,0,0);c.clearRect(0,0,w,h);
+ c.translate(400,h*.46);glow(0,0,312,'#0084ff47');
+ for(let i=1;i<145;i++){
+ let x=365*Math.sin(i*179.41),y=310*Math.cos(i*39.17);
+ dot(x,y,.5+i%4*.24,'rgba(137,231,255,'+(.35+.26*Math.cos(i+t))+')')
+ }
+ c.save();c.scale(1,.17);glow(0,1650,310,'#00cbff80');c.restore();
+ for(let r of [112,156,162,210,270])oval(0,280,r,r*.18,r===162?'#72faff91':'#32cfff40',1.2);
+ oval(0,280,210,37.8,'#69ffe7',2,0,t,t+.65);
+ let dy=14*Math.sin(t*1.25);$('file').style.top=(46+dy/h*100)+'%';c.translate(0,dy);
+ oval(0,0,327,95,'#65dbff48',1,-.32);
+ let a=.65+t*.21,b=.36+.065*Math.sin(t*.6),s=151;
+ let pts=Array.from({length:8},(_,i)=>{
+ const x=i&1?s:-s,y=i&2?s:-s,z=i&4?s:-s;
+ const X=x*Math.cos(a)-z*Math.sin(a),Z=z*Math.cos(a)+x*Math.sin(a);
+ return [X,y*Math.cos(b)+Z*Math.sin(b),Z*Math.cos(b)-y*Math.sin(b)]
+ });
+ let faces=[[0,1,3,2],[4,5,7,6],[0,2,6,4],[1,3,7,5],[0,1,5,4],[2,3,7,6]];
+ const depth=f=>f.reduce((d,i)=>d+pts[i][2],0);
+ faces.sort((f,g)=>depth(f)-depth(g));
+ faces.forEach((f,j)=>{
+ let p=f.map(i=>pts[i].slice(0,2)),g=c.createLinearGradient(-175,-188,160,195);
+ g.addColorStop(0,j<3?'#0676ca22':'#65fff85c');g.addColorStop(.52,'#0e71cc15');g.addColorStop(1,'#0061ff54');
+ c.shadowColor='#12ceff';c.shadowBlur=j<3?0:10;
+ line(p,j<3?'#56ceff55':'#8afaff',j<3?1:1.8,g);c.shadowBlur=0;
+ if(j>=3){
+ let mid=p.reduce((m,q)=>[m[0]+q[0]/4,m[1]+q[1]/4],[0,0]);
+ line(p.map(q=>q.map((v,k)=>v*.953+mid[k]*.047)),'#afffff52',1,'transparent');
+ for(let k=1;k<10;k++)for(let d=0;d<2;d++){
+ let pair=[0,3].map(i=>[0,1].map(n=>p[(i+d)%4][n]*(1-k/10)+p[((i===0?1:2)+d)%4][n]*k/10));
+ line(pair,'#8beeff18',.8)
+ }
+ }
+ });
+ for(let [x,y,z] of pts)if(z>-120){glow(x,y,24,'#45ffff9c');dot(x,y,3,'#ecffff')}
+ oval(0,0,327,95,'#7bf8ff93',1.2,-.32,0,pi);
+ c.rotate(-.32);
+ for(let i=0;i<3;i++){let q=t*.52+i*2*pi/3,x=327*Math.cos(q),y=95*Math.sin(q);glow(x,y,18,'#60fff9cc');dot(x,y,3,'#cfffff')}
+}
+function resize(){let d=Math.min(devicePixelRatio,2);canvas.width=canvas.clientWidth*d;canvas.height=canvas.clientHeight*d;draw()}
+function tick(now){if(last)t+=Math.min(.05,(now-last)/1000);last=now;draw();frame=requestAnimationFrame(tick)}
+$('pause').onclick=()=>{stopped=!stopped;ui();cancelAnimationFrame(frame);last=0;if(!stopped)frame=requestAnimationFrame(tick)};
+ui(false);resize();new ResizeObserver(resize).observe(canvas);if(!stopped)frame=requestAnimationFrame(tick);
+</script>
+</html>
